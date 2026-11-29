@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: usm-postgrado-derecho
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: SUPABASE_URL
+        value: https://hjyewkehmjogkpgfqwja.supabase.co
+      - key: SUPABASE_KEY
+        value: sb_publishable_4udcJM2u182xF7Ku61jyaQ_7IN7MrpF
+      - key: BASE_URL
+        value: https://usm-postgrado-derecho-lhht.onrender.com
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASS
+        value: usm2026
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: usmpostgradoderecho@gmail.com
+      - key: SMTP_USER
+        value: usmpostgradoderecho@gmail.com
+      - key: SMTP_PASS
+        value: ahst sfcu leei zjkg
