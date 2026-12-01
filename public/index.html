@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preinscripción - Postgrado en Derecho | Universidad Santa María</title>
+    <link rel="preload" href="/css/styles.css" as="style">
+    <link rel="preload" href="/api/programas" as="fetch" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>⚖️</text></svg>">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="navbar-brand">
+                <div class="navbar-logos-group">
+                    <img src="/img/logo_usm.png" alt="Universidad Santa María" class="navbar-logo-usm">
+                    <img src="/img/facultad_derecho.jpg" alt="Facultad de Derecho" class="navbar-logo-derecho">
+                </div>
+                <div class="navbar-text">
+                    <h1>Universidad Santa María</h1>
+                    <p>Facultad de Derecho • Dirección de Postgrado</p>
+                </div>
+            </a>
+            <button type="button" class="navbar-toggle" onclick="document.getElementById('navbarLinks').classList.toggle('open')" aria-label="Menú de navegación">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div class="navbar-links" id="navbarLinks">
+                <a href="/" class="active">
+                    <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    Preinscripción
+                </a>
+                <a href="/consulta.html">
+                    <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Consultar Estado
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Ejecutivo -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-logos-banner">
+                <div class="hero-logo-box-usm">
+                    <img src="/img/logo_usm.png" alt="Universidad Santa María" class="hero-img-usm" title="Universidad Santa María">
+                </div>
+                <div class="hero-logo-box-derecho">
+                    <img src="/img/facultad_derecho.jpg" alt="Facultad de Derecho" class="hero-img-derecho" title="Facultad de Derecho USM">
+                </div>
+            </div>
+            <div class="badge-gold">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Período Académico 2027-I
+            </div>
+            <h2>Postgrado en Ciencias Jurídicas</h2>
+            <p>Portal oficial de preinscripción en línea para nuestros programas de Especialización, Maestría y Doctorado en la Facultad de Derecho.</p>
+
+            <div class="hero-highlights">
+                <span class="hero-pill">
+                    <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    10 Programas Acreditados
+                </span>
+                <span class="hero-pill">
+                    <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Código Institucional Inmediato
+                </span>
+                <span class="hero-pill">
+                    <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Requisitos Vía Correo Electrónico
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido principal -->
+    <div class="container-narrow">
+        <!-- Alertas -->
+        <div id="alertContainer"></div>
+
+        <!-- Indicador de Pasos -->
+        <div class="steps-bar" id="stepsBar">
+            <div class="step-item active" onclick="irASeccion('cardPrograma')" id="stepIndicator1">
+                <div class="step-num">1</div>
+                <div class="step-info">
+                    <span class="step-label">Paso 1</span>
+                    <span class="step-title">Programa</span>
+                </div>
+            </div>
+            <div class="step-item" onclick="irASeccion('cardDatosPersonales')" id="stepIndicator2">
+                <div class="step-num">2</div>
+                <div class="step-info">
+                    <span class="step-label">Paso 2</span>
+                    <span class="step-title">Datos Personales</span>
+                </div>
+            </div>
+            <div class="step-item" onclick="irASeccion('cardContacto')" id="stepIndicator3">
+                <div class="step-num">3</div>
+                <div class="step-info">
+                    <span class="step-label">Paso 3</span>
+                    <span class="step-title">Contacto</span>
+                </div>
+            </div>
+            <div class="step-item" onclick="irASeccion('cardAcademicos')" id="stepIndicator4">
+                <div class="step-num">4</div>
+                <div class="step-info">
+                    <span class="step-label">Paso 4</span>
+                    <span class="step-title">Académicos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de Preinscripción -->
+        <form id="formPreinscripcion" novalidate>
+
+            <!-- Sección 1: Programa de Interés -->
+            <div class="card" id="cardPrograma">
+                <div class="card-header">
+                    <div class="card-header-title">
+                        <div class="icon-box">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                        </div>
+                        <h3>Programa de Interés</h3>
+                    </div>
+                    <span class="card-header-sub">Paso 1 de 4</span>
+                </div>
+                <div class="card-body">
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;">
+                        Explore la oferta académica de la Facultad de Derecho, revise los pensums por semestre y seleccione el programa de su preferencia:
+                    </p>
+
+                    <!-- Filtros por Nivel -->
+                    <div class="program-tabs" id="programTabs">
+                        <button type="button" class="program-tab active" onclick="filtrarProgramasTipo('todos', this)">Todos los Programas</button>
+                        <button type="button" class="program-tab" onclick="filtrarProgramasTipo('Especialización', this)">Especializaciones</button>
+                        <button type="button" class="program-tab" onclick="filtrarProgramasTipo('Maestría', this)">Maestrías</button>
+                        <button type="button" class="program-tab" onclick="filtrarProgramasTipo('Doctorado', this)">Doctorado</button>
+                    </div>
+
+                    <div id="programasGrid" class="programas-grid">
+                        <p class="text-center text-muted" style="grid-column: 1 / -1; padding: 30px 0;">Cargando oferta académica...</p>
+                    </div>
+                    <input type="hidden" id="programa_id" name="programa_id" required>
+                    <p id="programaError" class="error-msg" style="display:none; color: var(--usm-rojo); font-size: 13px; font-weight: 600;">
+                        Debe seleccionar un programa académico para continuar.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sección 2: Datos Personales -->
+            <div class="card" id="cardDatosPersonales">
+                <div class="card-header">
+                    <div class="card-header-title">
+                        <div class="icon-box">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <h3>Datos Personales del Aspirante</h3>
+                    </div>
+                    <span class="card-header-sub">Paso 2 de 4</span>
+                </div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cedula">Cédula de Identidad <span class="required">*</span></label>
+                            <input type="text" id="cedula" name="cedula" placeholder="Ej: V-12345678" required>
+                            <p class="error-msg">Ingrese su número de cédula.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="genero">Género</label>
+                            <select id="genero" name="genero">
+                                <option value="">Seleccionar...</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
+                                <option value="Otro">Prefiero no decir</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombres">Nombres <span class="required">*</span></label>
+                            <input type="text" id="nombres" name="nombres" placeholder="Ej: Juan Carlos" required>
+                            <p class="error-msg">Ingrese sus nombres.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="apellidos">Apellidos <span class="required">*</span></label>
+                            <input type="text" id="apellidos" name="apellidos" placeholder="Ej: Pérez López" required>
+                            <p class="error-msg">Ingrese sus apellidos.</p>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha_nacimiento">Fecha de Nacimiento <span class="required">*</span></label>
+                            <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required>
+                            <p class="error-msg" id="fechaNacimientoError">Debe ingresar su fecha de nacimiento (edad mínima: 20 años).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 3: Datos de Contacto -->
+            <div class="card" id="cardContacto">
+                <div class="card-header">
+                    <div class="card-header-title">
+                        <div class="icon-box">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                        <h3>Datos de Contacto y Ubicación</h3>
+                    </div>
+                    <span class="card-header-sub">Paso 3 de 4</span>
+                </div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+                            <p class="error-msg">Ingrese un correo electrónico válido.</p>
+                            <p class="hint">Recibirá en este buzón su código oficial y los recaudos.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono de Contacto <span class="required">*</span></label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="Ej: 0412-1234567" required>
+                            <p class="error-msg">Ingrese su número de teléfono.</p>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="direccion">Dirección de Habitación</label>
+                            <input type="text" id="direccion" name="direccion" placeholder="Urbanización, calle, residencia">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ciudad">Ciudad</label>
+                            <input type="text" id="ciudad" name="ciudad" placeholder="Ej: Caracas">
+                        </div>
+                        <div class="form-group">
+                            <label for="estado_residencia">Estado</label>
+                            <select id="estado_residencia" name="estado">
+                                <option value="">Seleccionar...</option>
+                                <option value="Amazonas">Amazonas</option>
+                                <option value="Anzoátegui">Anzoátegui</option>
+                                <option value="Apure">Apure</option>
+                                <option value="Aragua">Aragua</option>
+                                <option value="Barinas">Barinas</option>
+                                <option value="Bolívar">Bolívar</option>
+                                <option value="Carabobo">Carabobo</option>
+                                <option value="Cojedes">Cojedes</option>
+                                <option value="Delta Amacuro">Delta Amacuro</option>
+                                <option value="Distrito Capital">Distrito Capital</option>
+                                <option value="Falcón">Falcón</option>
+                                <option value="Guárico">Guárico</option>
+                                <option value="La Guaira">La Guaira</option>
+                                <option value="Lara">Lara</option>
+                                <option value="Mérida">Mérida</option>
+                                <option value="Miranda">Miranda</option>
+                                <option value="Monagas">Monagas</option>
+                                <option value="Nueva Esparta">Nueva Esparta</option>
+                                <option value="Portuguesa">Portuguesa</option>
+                                <option value="Sucre">Sucre</option>
+                                <option value="Táchira">Táchira</option>
+                                <option value="Trujillo">Trujillo</option>
+                                <option value="Yaracuy">Yaracuy</option>
+                                <option value="Zulia">Zulia</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 4: Datos Académicos -->
+            <div class="card" id="cardAcademicos">
+                <div class="card-header">
+                    <div class="card-header-title">
+                        <div class="icon-box">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        </div>
+                        <h3>Formación Académica Previa</h3>
+                    </div>
+                    <span class="card-header-sub">Paso 4 de 4</span>
+                </div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="universidad_egreso">Universidad de Egreso</label>
+                            <input type="text" id="universidad_egreso" name="universidad_egreso" placeholder="Ej: Universidad Santa María">
+                        </div>
+                        <div class="form-group">
+                            <label for="titulo_obtenido">Título Universitario Obtenido</label>
+                            <input type="text" id="titulo_obtenido" name="titulo_obtenido" placeholder="Ej: Abogado">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="anio_egreso">Año de Egreso</label>
+                            <input type="number" id="anio_egreso" name="anio_egreso" min="1970" max="2027" placeholder="Ej: 2020">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="motivacion">Motivación Académica</label>
+                        <textarea id="motivacion" name="motivacion" placeholder="Describa brevemente sus objetivos profesionales al cursar este programa (Opcional)"></textarea>
+                        <p class="hint">Esta información apoya al comité académico en la evaluación de su postulación.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta de Envío -->
+            <div class="submit-card">
+                <button type="submit" id="btnSubmit" class="btn btn-primary btn-block" style="font-size: 16px; padding: 15px 30px;">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    Enviar Solicitud de Preinscripción
+                </button>
+                <p class="text-muted mt-1" style="font-size: 12.5px; margin-bottom: 0;">
+                    Al enviar este formulario recibirá un código oficial y un correo electrónico con los recaudos necesarios para formalizar su inscripción.
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Modal de Éxito -->
+    <div id="modalExito" class="modal-overlay">
+        <div class="modal" style="max-width: 520px;">
+            <div class="modal-header">
+                <div class="success-badge-circle">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <h2>¡Preinscripción Exitosa!</h2>
+                <p>Su solicitud ha sido registrada en el sistema</p>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-success" style="text-align: left; margin-bottom: 16px;">
+                    <svg class="svg-icon" style="flex-shrink:0; margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <div>
+                        <strong style="display:block; margin-bottom:4px;">Comprobante enviado a su correo</strong>
+                        <p style="margin: 0; font-size: 13px; line-height: 1.5;">
+                            Hemos enviado los detalles del postgrado y la lista de requisitos a: <strong id="correoConfirmado"></strong>.
+                        </p>
+                        <p style="margin: 6px 0 0; font-size: 12px; opacity: 0.85;">
+                            Si no lo visualiza en su bandeja principal, verifique su carpeta de Spam o Promociones.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="codigo-box">
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600;">Código Oficial de Preinscripción</p>
+                    <div id="codigoSolicitud" class="codigo"></div>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Conserve este código para consultar el estado de su trámite</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="https://mail.google.com" target="_blank" class="btn btn-primary btn-block">
+                    <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Abrir Gmail (Bandeja de Entrada)
+                </a>
+                <a href="https://usm.edu.ve" target="_blank" class="btn btn-gold btn-block">
+                    Ir al Portal Oficial USM (usm.edu.ve)
+                </a>
+                <div style="display: flex; gap: 8px; width: 100%;">
+                    <a id="linkConsulta" href="#" class="btn btn-outline btn-sm" style="flex: 1;">
+                        Consultar Estado
+                    </a>
+                    <a id="linkVerCorreo" href="#" target="_blank" class="btn btn-outline btn-sm" style="flex: 1;" title="Ver copia en línea del comprobante">
+                        Ver Comprobante
+                    </a>
+                </div>
+                <button type="button" onclick="cerrarModal()" class="btn btn-sm" style="background: none; border: none; color: var(--text-muted); text-decoration: underline; margin-top: 4px;">
+                    Cerrar ventana
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Pensum de Estudios -->
+    <div id="modalPensum" class="modal-overlay">
+        <div class="modal" style="max-width: 780px; width: 95%; max-height: 90vh; display: flex; flex-direction: column;">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--usm-navy) 0%, var(--usm-azul) 100%); text-align: left; padding: 22px 26px; border-bottom: 3px solid var(--usm-dorado);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 15px;">
+                    <div>
+                        <span id="pensumModalTipo" style="display: inline-block; background: var(--usm-dorado); color: var(--usm-navy); font-weight: 800; font-size: 11px; padding: 3px 10px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.6px;"></span>
+                        <h2 id="pensumModalTitulo" style="color: #ffffff; margin: 10px 0 4px; font-size: 20px;"></h2>
+                        <p id="pensumModalMeta" style="color: #cbd5e1; font-size: 13px; margin: 0;"></p>
+                    </div>
+                    <button onclick="cerrarModalPensum()" type="button" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; width: 34px; height: 34px; color: white; font-size: 22px; cursor: pointer; line-height: 1; display: flex; align-items: center; justify-content: center;">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body" style="overflow-y: auto; padding: 24px 26px; text-align: left; max-height: 60vh;" id="pensumModalContenido">
+                <!-- Se inyecta dinámicamente -->
+            </div>
+            <div class="modal-footer" style="padding: 16px 26px; background: var(--bg-subtle); border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-direction: row;">
+                <button onclick="cerrarModalPensum()" type="button" class="btn btn-outline btn-sm">
+                    Cerrar
+                </button>
+                <button id="btnSeleccionarDesdePensum" type="button" class="btn btn-primary btn-sm">
+                    Seleccionar este Programa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner-lg"></div>
+        <p style="color: var(--usm-navy); font-weight: 600; font-size: 15px;">Procesando su solicitud de preinscripción...</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logos">
+                <img src="/img/logo_usm.png" alt="Universidad Santa María">
+                <img src="/img/facultad_derecho.jpg" alt="Facultad de Derecho">
+            </div>
+            <strong>Universidad Santa María</strong>
+            <p>Dirección General de Postgrado e Investigación • Facultad de Derecho</p>
+            <div class="footer-links">
+                <a href="/">Preinscripción en Línea</a>
+                <a href="/consulta.html">Consultar Estado</a>
+                <a href="/login.html">Acceso Coordinación</a>
+            </div>
+            <p>Contacto oficial: <a href="mailto:usmpostgradoderecho@gmail.com">usmpostgradoderecho@gmail.com</a></p>
+            <p style="font-size: 11.5px; color: #64748b; margin-top: 4px;">
+                © 2026 Universidad Santa María. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

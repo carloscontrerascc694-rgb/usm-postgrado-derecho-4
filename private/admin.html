@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración Privado | USM Postgrado Derecho</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>🔒</text></svg>">
+</head>
+<body>
+    <!-- Navbar Privada del Administrador -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="navbar-brand">
+                <div class="navbar-logos-group">
+                    <img src="/img/logo_usm.png" alt="Universidad Santa María" class="navbar-logo-usm">
+                    <img src="/img/facultad_derecho.jpg" alt="Facultad de Derecho" class="navbar-logo-derecho">
+                </div>
+                <div class="navbar-text">
+                    <h1>Universidad Santa María</h1>
+                    <p>Facultad de Derecho • Panel Administrativo</p>
+                </div>
+            </a>
+            <button type="button" class="navbar-toggle" onclick="document.getElementById('navbarLinks').classList.toggle('open')" aria-label="Menú de navegación">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div class="navbar-links" id="navbarLinks">
+                <a href="/" target="_blank" class="btn btn-xs btn-gold" title="Abrir la página pública de los aspirantes en una pestaña nueva">
+                    <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Portal Público
+                </a>
+                <a href="/consulta.html" target="_blank" title="Abrir el portal de consulta en una pestaña nueva">
+                    <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Consultar Estado
+                </a>
+                <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(201, 168, 76, 0.16); color: #dfc16d; border: 1px solid rgba(201, 168, 76, 0.4); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;">
+                    <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span id="adminUserLabel">admin</span>
+                </span>
+                <button type="button" onclick="cerrarSesion()" class="btn btn-xs btn-danger">
+                    <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Cerrar Sesión
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Cabecera de Página -->
+        <div class="admin-page-header">
+            <div class="admin-page-title">
+                <h2>Panel de Control Administrativo</h2>
+                <p>Gestión, evaluación y aprobación de solicitudes de Postgrado en Derecho</p>
+            </div>
+            <div class="session-pill">
+                <span class="session-dot"></span>
+                Sesión Protegida Activa
+            </div>
+        </div>
+
+        <!-- Estadísticas KPI -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-card-info">
+                    <div class="stat-number" id="statTotal">0</div>
+                    <div class="stat-label">Total Solicitudes</div>
+                </div>
+                <div class="stat-icon-circle">
+                    <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+            </div>
+            <div class="stat-card gold">
+                <div class="stat-card-info">
+                    <div class="stat-number" id="statPendientes">0</div>
+                    <div class="stat-label">Pendientes</div>
+                </div>
+                <div class="stat-icon-circle">
+                    <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-card-info">
+                    <div class="stat-number" id="statAceptadas">0</div>
+                    <div class="stat-label">Aceptadas</div>
+                </div>
+                <div class="stat-icon-circle">
+                    <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+            </div>
+            <div class="stat-card red">
+                <div class="stat-card-info">
+                    <div class="stat-number" id="statRechazadas">0</div>
+                    <div class="stat-label">Rechazadas</div>
+                </div>
+                <div class="stat-icon-circle">
+                    <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solicitudes de Preinscripción (Prioridad Principal) -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-header-title">
+                    <div class="icon-box">
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </div>
+                    <h3>Solicitudes de Preinscripción</h3>
+                </div>
+                <span class="card-header-sub">
+                    Gestión de admisiones en tiempo real
+                </span>
+            </div>
+            <div class="card-body">
+                <div class="filters-bar">
+                    <input type="text" id="filtBusqueda" placeholder="Buscar por nombre, cédula, código o correo..." style="flex: 1; min-width: 220px;">
+                    <select id="filtEstado">
+                        <option value="">Todos los estados</option>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="revisada">Revisada</option>
+                        <option value="aceptada">Aceptada</option>
+                        <option value="rechazada">Rechazada</option>
+                    </select>
+                    <select id="filtPrograma">
+                        <option value="">Todos los programas</option>
+                    </select>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="cargarPreinscripciones()">
+                        <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                        Filtrar
+                    </button>
+                    <button type="button" class="btn btn-gold btn-sm" onclick="exportarCsv()" title="Descargar listado actual compatible con Microsoft Excel">
+                        <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Exportar Excel (.csv)
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Aspirante</th>
+                                <th>Cédula</th>
+                                <th>Correo</th>
+                                <th>Programa</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                                <th>Acciones de Gestión</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaBody">
+                            <tr>
+                                <td colspan="8" class="text-center text-muted" style="padding: 36px;">
+                                    Cargando preinscripciones...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráfica Estadística de Demanda por Programa -->
+        <div class="card" id="cardDemandaProgramas">
+            <div class="card-header">
+                <div class="card-header-title">
+                    <div class="icon-box">
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </div>
+                    <h3>Demanda Académica por Programa de Postgrado</h3>
+                </div>
+                <span class="card-header-sub">Distribución de aspirantes inscritos</span>
+            </div>
+            <div class="card-body">
+                <div id="demandaProgramasContainer">
+                    <p class="text-muted text-center" style="padding: 12px 0; margin: 0;">Cargando estadísticas por programa...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Herramientas de Red y Correo en 2 Columnas -->
+        <div class="admin-tools-grid">
+            <!-- Conexión Móvil y Red Local -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-title">
+                        <div class="icon-box">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                        </div>
+                        <h3>Acceso Móvil y Código QR</h3>
+                    </div>
+                    <span class="status-badge aceptada" style="font-size: 11px; padding: 4px 10px;">
+                        Activo
+                    </span>
+                </div>
+                <div class="card-body">
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;">
+                        <div style="text-align: center; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 12px;">
+                            <img id="imgQrRed" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=10&data=http://localhost:3000" alt="Código QR para celular" style="width: 130px; height: 130px; display: block; margin: 0 auto 6px; border-radius: 6px;">
+                            <span style="font-size: 11px; font-weight: 700; color: var(--usm-navy);">Escanear con cámara</span>
+                        </div>
+
+                        <div style="flex: 1; min-width: 220px;">
+                            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.5;">
+                                Enlace directo del portal para aspirantes. Este acceso es únicamente público para registro y consultas.
+                            </p>
+
+                            <div class="form-group" style="margin-bottom: 12px;">
+                                <input type="text" id="inputUrlRed" readonly value="http://localhost:3000" style="font-weight: 600; background: var(--bg-subtle); font-size: 13px;">
+                            </div>
+
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <button type="button" onclick="copiarUrlRed()" class="btn btn-primary btn-sm" style="flex: 1;">
+                                    Copiar Enlace
+                                </button>
+                                <a id="btnAbrirUrlRed" href="/" target="_blank" class="btn btn-outline btn-sm">
+                                    Abrir Portal ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conexión de Envío Real a Gmail -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-title">
+                        <div class="icon-box">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <h3>Servicio de Correo Gmail</h3>
+                    </div>
+                    <span id="badgeEstadoGmail" class="status-badge pendiente" style="font-size: 11px; padding: 4px 10px;">
+                        Verificando...
+                    </span>
+                </div>
+                <div class="card-body">
+                    <div id="alertaGmail"></div>
+
+                    <form id="formActivarGmail" onsubmit="activarGmailReal(event)">
+                        <div class="form-row" style="gap: 12px;">
+                            <div class="form-group" style="margin-bottom: 12px;">
+                                <label for="inputGmailUser">Correo Remitente (Gmail)</label>
+                                <input type="email" id="inputGmailUser" value="usmpostgradoderecho@gmail.com" required>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 12px;">
+                                <label for="inputGmailPass">Clave de Aplicación (16 letras)</label>
+                                <input type="password" id="inputGmailPass" placeholder="Ej: abcd efgh ijkl mnop" required>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+                            <button type="submit" id="btnActivarGmail" class="btn btn-primary btn-sm" style="flex: 1;">
+                                Conectar / Actualizar Gmail
+                            </button>
+                            <a href="https://myaccount.google.com/apppasswords" target="_blank" class="btn btn-outline btn-sm">
+                                Obtener Clave Google ↗
+                            </a>
+                        </div>
+                    </form>
+
+                    <div style="padding-top: 14px; border-top: 1px dashed var(--border-strong);">
+                        <label style="display: block; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px;">
+                            Enviar correo de prueba para verificar entrega inmediata:
+                        </label>
+                        <form onsubmit="probarEnvioGmail(event)" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <input type="email" id="inputDestinoPrueba" placeholder="correo_prueba@gmail.com" required
+                                   style="flex: 1; min-width: 180px; padding: 8px 12px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm); font-size: 13px;">
+                            <button type="submit" id="btnProbarEnvio" class="btn btn-gold btn-sm">
+                                Probar Envío
+                            </button>
+                        </form>
+                        <div id="alertaPrueba" style="margin-top: 10px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Ficha Completa del Aspirante -->
+    <div id="modalDetalleAspirante" class="modal-overlay">
+        <div class="modal" style="max-width: 680px; width: 95%; max-height: 90vh; display: flex; flex-direction: column;">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--usm-navy) 0%, var(--usm-azul) 100%); text-align: left; padding: 20px 24px; border-bottom: 3px solid var(--usm-dorado);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 15px;">
+                    <div>
+                        <span style="display: inline-block; background: var(--usm-dorado); color: var(--usm-navy); font-weight: 800; font-size: 11px; padding: 3px 10px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.6px;">Ficha Oficial del Aspirante</span>
+                        <h2 id="detalleModalNombre" style="color: #ffffff; margin: 8px 0 4px; font-size: 19px;"></h2>
+                        <p id="detalleModalMeta" style="color: #cbd5e1; font-size: 13px; margin: 0;"></p>
+                    </div>
+                    <button onclick="cerrarModalDetalle()" type="button" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; width: 34px; height: 34px; color: white; font-size: 22px; cursor: pointer; line-height: 1; display: flex; align-items: center; justify-content: center;">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body" style="overflow-y: auto; padding: 22px 24px; text-align: left; max-height: 62vh;" id="detalleModalBody">
+            </div>
+            <div class="modal-footer" style="padding: 14px 24px; background: var(--bg-subtle); border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-direction: row;">
+                <button onclick="cerrarModalDetalle()" type="button" class="btn btn-outline btn-sm">Cerrar</button>
+                <a id="detalleModalVerCorreo" href="#" target="_blank" class="btn btn-primary btn-sm">Ver Comprobante Oficial ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor de Notificaciones Toast -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logos">
+                <img src="/img/logo_usm.png" alt="Universidad Santa María">
+                <img src="/img/facultad_derecho.jpg" alt="Facultad de Derecho">
+            </div>
+            <strong>Universidad Santa María</strong>
+            <p>Dirección General de Postgrado e Investigación • Panel Administrativo Privado</p>
+            <p style="font-size: 11.5px; color: #64748b; margin-top: 4px;">
+                © 2026 Universidad Santa María. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>
